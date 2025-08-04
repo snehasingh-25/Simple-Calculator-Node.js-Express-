@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Simple Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <h1>Simple Calculator</h1>
+
+    <input id="a" placeholder="Enter first number" />
+    <input id="b" placeholder="Enter second number" />
+
+    <br /><br />
+
+    <button onclick="calculate('add')">Add</button>
+    <button onclick="calculate('subtract')">Subtract</button>
+    <button onclick="calculate('multiply')">Multiply</button>
+    <button onclick="calculate('divide')">Divide</button>
+
+    <h2 id="result">Result: </h2>
+
+    <script>
+        async function calculate(operation) {
+            const a = document.getElementById('a').value;
+            const b = document.getElementById('b').value;
+
+            let url = `/${operation}?a=${a}&b=${b}`;
+
+            try {
+                const res = await fetch(url);
+                const result = await res.text();
+                document.getElementById('result').innerText = result;
+            } catch (error) {
+                document.getElementById('result').innerText = 'Error: ' + error.message;
+            }
+        }
+    </script>
+</body>
+
+</html>
